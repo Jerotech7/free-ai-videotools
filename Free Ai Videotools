@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Get Free AI Video Tools in One — by @savixbt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#ffffff; --ink:#101828; --muted:#5b6474; --faint:#8a93a5;
+    --line:#e6e8f0; --card:#ffffff; --soft:#f6f7fb;
+    --violet:#7c3aed; --blue:#2563eb; --cyan:#06b6d4; --green:#16a34a;
+    --grad:linear-gradient(92deg,#7c3aed,#2563eb 55%,#06b6d4);
+    --shadow:0 24px 60px rgba(16,24,40,.14),0 4px 16px rgba(16,24,40,.07);
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  /* faint grid + soft colour wash on white, echoing the original layout */
+  .wash{position:absolute;inset:0 0 auto 0;height:760px;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(560px 380px at 8% -60px,rgba(124,58,237,.13),transparent 65%),
+      radial-gradient(560px 380px at 96% -40px,rgba(6,182,212,.13),transparent 65%),
+      linear-gradient(rgba(16,24,40,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(16,24,40,.045) 1px,transparent 1px);
+    background-size:auto,auto,44px 44px,44px 44px;
+    -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);
+  }
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:22px 20px 0}
+
+  /* top bar */
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .who{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 7px;border:1px solid var(--line);
+    border-radius:999px;background:#fff;text-decoration:none;color:var(--ink);min-height:44px;
+    box-shadow:0 2px 10px rgba(16,24,40,.05)}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;
+    display:grid;place-items:center;font-size:15px;flex:none}
+  .who b{font-size:15px}
+  .who span{color:var(--faint);font-size:14px;font-weight:600}
+  .follow-top{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid var(--line);
+    border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;min-height:44px}
+  .follow-top:hover,.who:hover{border-color:#c9cede}
+  .x{font-weight:800;font-style:normal}
+
+  /* hero */
+  .hero{text-align:center;padding:54px 0 8px}
+  .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #ddd2fb;background:#f5f1ff;color:#6d28d9;
+    font-size:12px;font-weight:800;letter-spacing:.14em;padding:8px 16px;border-radius:999px}
+  .badge i{width:7px;height:7px;border-radius:50%;background:#22c55e;flex:none}
+  h1{font-family:"Sora",sans-serif;font-size:clamp(36px,6.2vw,64px);line-height:1.08;letter-spacing:-.02em;
+    margin:26px auto 0;max-width:900px;font-weight:800}
+  h1 .by{color:#a5b4fc}
+  h1 .handle{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+  .sub{color:var(--muted);font-size:clamp(16px,2.2vw,19px);line-height:1.55;max-width:640px;margin:22px auto 0;font-weight:500}
+  .stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .stat{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-size:14px;color:var(--muted);font-weight:600}
+  .stat b{color:var(--ink);font-size:15px;margin-right:4px}
+
+  /* locked preview + unlock card */
+  .stage{position:relative;margin-top:44px}
+  .preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;filter:blur(7px) saturate(1.05);
+    opacity:.75;pointer-events:none;user-select:none;max-height:640px;overflow:hidden;
+    -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+  .unlock{position:relative;z-index:2;max-width:500px;margin:-560px auto 0;background:#fff;border:1px solid #e3ddfb;
+    border-radius:26px;box-shadow:var(--shadow);padding:34px 30px 28px;text-align:center}
+  .lock{width:58px;height:58px;margin:0 auto;border-radius:17px;background:var(--grad);display:grid;place-items:center;
+    box-shadow:0 12px 28px rgba(80,70,229,.35)}
+  .lock svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round}
+  .unlock h2{font-family:"Sora",sans-serif;font-size:25px;margin:20px 0 8px;letter-spacing:-.01em}
+  .unlock .lede{color:var(--muted);margin:0;font-size:15px;font-weight:500}
+  .progress{height:5px;border-radius:99px;background:#eceef5;margin:24px 0 6px;overflow:hidden}
+  .progress i{display:block;height:100%;width:50%;border-radius:99px;background:var(--grad);transition:width .5s ease}
+  .step{text-align:left;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px;background:#fff;transition:opacity .3s,border-color .3s}
+  .step.dim{opacity:.55}
+  .step.done{border-color:#bbf7d0;background:#f7fef9}
+  .step-head{display:flex;gap:12px;align-items:flex-start}
+  .num{width:28px;height:28px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--soft);
+    display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--muted)}
+  .step.done .num{background:var(--green);border-color:var(--green);color:#fff}
+  .step h3{margin:3px 0 4px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:14px;line-height:1.5;font-weight:500}
+  .step ol{margin:2px 0 0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.65;font-weight:500}
+  .btn-follow{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:16px;
+    background:#101828;color:#fff;text-decoration:none;font-weight:800;font-size:15px;
+    padding:15px 18px;border-radius:14px;min-height:52px}
+  .btn-follow:hover{background:#1d2939}
+  .paste-row{display:flex;gap:10px;margin-top:16px}
+  .paste-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:13px;padding:14px 16px;
+    font:inherit;font-size:15px;color:var(--ink);background:#fff;min-height:52px}
+  .paste-row input::placeholder{color:var(--faint)}
+  .paste-row input:focus{outline:2px solid #c4b5fd;border-color:var(--violet)}
+  .btn-paste{border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-weight:800;
+    font-size:14px;padding:0 20px;border-radius:13px;cursor:pointer;min-height:52px}
+  .btn-verify{width:100%;margin-top:12px;border:0;border-radius:14px;padding:16px;font:inherit;font-weight:800;
+    font-size:15px;color:#fff;background:var(--grad);cursor:pointer;min-height:54px}
+  .btn-verify:disabled{opacity:.38;cursor:not-allowed}
+  .status{margin:20px 0 0;font-size:14px;font-weight:700;color:var(--ink);min-height:20px}
+  .status.err{color:#dc2626}
+  .status.ok{color:var(--green)}
+  .fine{margin:8px 0 0;color:var(--faint);font-size:13px;font-weight:600}
+
+  /* directory (revealed after unlock) */
+  .directory{display:none;margin-top:10px}
+  .directory.open{display:block}
+  .dir-head{text-align:center;padding:10px 0 4px}
+  .dir-head h2{font-family:"Sora",sans-serif;font-size:clamp(26px,4vw,36px);margin:0;letter-spacing:-.01em}
+  .dir-head p{color:var(--muted);font-weight:500;margin:10px 0 0}
+  .toolbar{position:sticky;top:0;z-index:5;background:#fff;
+    padding:18px 0 14px;margin-top:22px;border-bottom:1px solid var(--line)}
+  .search{width:100%;border:1px solid var(--line);border-radius:14px;padding:15px 18px;font:inherit;font-size:16px;min-height:54px}
+  .search:focus{outline:2px solid #c4b5fd;border-color:var(--violet)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--muted);font:inherit;font-weight:700;font-size:14px;
+    padding:9px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+  .chip[aria-pressed="true"]{background:#101828;color:#fff;border-color:#101828}
+  .count{color:var(--faint);font-size:13px;font-weight:700;margin-top:12px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+  .tool{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff;text-align:left;min-width:0;overflow-wrap:break-word}
+  .tool:hover{border-color:#c9cede;box-shadow:0 10px 28px rgba(16,24,40,.07)}
+  .tool-top{display:flex;gap:13px;align-items:center}
+  .tile{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;color:#fff;
+    font-family:"Sora",sans-serif;font-weight:800;font-size:17px}
+  .tool-top>div{min-width:0}
+  .tool h3{margin:0;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+  .tool .kind{color:var(--faint);font-size:12.5px;font-weight:700;margin-top:2px}
+  .tool p{color:var(--muted);font-size:14px;line-height:1.55;margin:13px 0 0;font-weight:500}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:15px}
+  .tag{font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;background:#f1efff;color:#6d28d9}
+  .tag.runs{background:var(--soft);color:var(--muted)}
+  .tag.free{background:#ecfdf3;color:#15803d}
+  .tag.tier{background:#fff7e8;color:#b45309}
+  .empty{display:none;text-align:center;color:var(--muted);font-weight:600;padding:48px 0}
+
+  footer{margin-top:70px;border-top:1px solid var(--line);padding:34px 20px 44px;text-align:center;position:relative;z-index:1}
+  footer p{color:var(--muted);font-size:14px;font-weight:500;margin:0}
+  footer b{color:var(--ink)}
+  footer a{color:var(--violet);font-weight:800;text-decoration:none;padding:6px 2px}
+
+  @media (max-width:900px){.grid,.preview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:600px){
+    .wrap{padding:16px 16px 0}
+    .hero{padding-top:38px}
+    .grid{grid-template-columns:1fr}
+    .preview{grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-height:600px}
+    .unlock{margin-top:-520px;padding:28px 20px 24px}
+    .paste-row{flex-direction:column}
+    .btn-paste{min-height:48px}
+    h1 .handle{white-space:normal}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wash" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="who" href="https://x.com/savixbt" target="_blank" rel="noopener" aria-label="Jude on X, @savixbt">
+      <span class="avatar" aria-hidden="true">J</span><b>Jude</b><span>@savixbt</span>
+    </a>
+    <a class="follow-top follow-link" href="https://x.com/savixbt" target="_blank" rel="noopener">
+      <i class="x" aria-hidden="true">𝕏</i> Follow on X
+    </a>
+  </header>
+
+  <section class="hero">
+    <span class="badge"><i aria-hidden="true"></i>FREE TOOLS DIRECTORY</span>
+    <h1>Get Free AI Video Tools in One <span class="by">— by</span> <span class="handle">@savixbt</span></h1>
+    <p class="sub">Open models, model hubs, web generators and local apps for AI images and video — what each one does, and whether it&rsquo;s free. All in one place.</p>
+    <div class="stats" id="stats" aria-label="Directory summary"></div>
+  </section>
+
+  <!-- Locked state -->
+  <section class="stage" id="lockedStage" aria-label="Unlock the tools">
+    <div class="preview" id="preview" aria-hidden="true"></div>
+
+    <div class="unlock">
+      <div class="lock" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.4" fill="#fff" stroke="none"/></svg>
+      </div>
+      <h2>Unlock all 58 tools</h2>
+      <p class="lede">Two quick steps and the full directory is yours.</p>
+      <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+      <div class="step" id="step1">
+        <div class="step-head">
+          <span class="num" id="num1">1</span>
+          <div>
+            <h3>Follow @savixbt on X</h3>
+            <p>Tap the button, follow, then come back to this tab.</p>
+          </div>
+        </div>
+        <a class="btn-follow follow-link" href="https://x.com/savixbt" target="_blank" rel="noopener">
+          <i class="x" aria-hidden="true">𝕏</i> Follow @savixbt on X
+        </a>
+      </div>
+
+      <div class="step dim" id="step2">
+        <div class="step-head">
+          <span class="num" id="num2">2</span>
+          <div>
+            <h3>Paste the link to @savixbt&rsquo;s post</h3>
+            <ol>
+              <li>On @savixbt&rsquo;s X post, tap Share and choose &ldquo;Copy link&rdquo;</li>
+              <li>Come back here and paste it below</li>
+            </ol>
+          </div>
+        </div>
+        <div class="paste-row">
+          <input id="postLink" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+                 placeholder="https://x.com/savixbt/status/…" aria-label="Link to @savixbt's post on X">
+          <button class="btn-paste" id="pasteBtn" type="button">Paste</button>
+        </div>
+        <button class="btn-verify" id="verifyBtn" type="button" disabled>Verify &amp; Unlock Tools</button>
+      </div>
+
+      <p class="status" id="status" role="status" aria-live="polite">Step 1: follow @savixbt to continue.</p>
+      <p class="fine">Free forever · Opens in a new tab</p>
+    </div>
+  </section>
+
+  <!-- Unlocked directory -->
+  <section class="directory" id="directory" aria-label="All 58 free AI tools">
+    <div class="dir-head">
+      <h2>All 58 tools, unlocked 🎉</h2>
+      <p>Search by name, or filter by what you want to make and where it runs.</p>
+    </div>
+    <div class="toolbar">
+      <input class="search" id="search" type="search" placeholder="Search tools — try “video”, “ComfyUI”, “upscale”…" aria-label="Search tools">
+      <div class="filters" id="filters" role="group" aria-label="Filter tools">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All 58</button>
+        <button class="chip" type="button" data-filter="video" aria-pressed="false">🎬 Makes video</button>
+        <button class="chip" type="button" data-filter="image" aria-pressed="false">🖼️ Makes images</button>
+        <button class="chip" type="button" data-filter="local" aria-pressed="false">💻 Runs on your PC</button>
+        <button class="chip" type="button" data-filter="web" aria-pressed="false">🌐 Runs on the web</button>
+        <button class="chip" type="button" data-filter="free" aria-pressed="false">✅ Fully free</button>
+      </div>
+      <p class="count" id="count"></p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty">No tools match that search. Try a shorter word.</p>
+  </section>
+</div>
+
+<footer>
+  <p>Curated by <b>Jude (@savixbt)</b> · <a href="https://x.com/savixbt" target="_blank" rel="noopener">Follow on X</a> for more free AI tools</p>
+</footer>
+
+<script>
+/* type: image | video | both · runs: local | web · price: free = fully free, tier = free tier */
+var TOOLS = [
+  ["ComfyUI","Node-based workflow studio","both","local","free","Build image and video pipelines node by node. The power-user favourite for FLUX, Wan and LTX workflows."],
+  ["AUTOMATIC1111","Stable Diffusion WebUI","image","local","free","The classic browser interface for Stable Diffusion, with a huge extension ecosystem."],
+  ["Fooocus","Simple local image generator","image","local","free","Midjourney-style simplicity offline — type a prompt and get polished images with almost no settings."],
+  ["InvokeAI","Local creative canvas","image","local","free","A polished local studio with inpainting, outpainting and a proper canvas for editing generations."],
+  ["Forge","Fast Stable Diffusion WebUI","image","local","free","A faster, leaner fork of AUTOMATIC1111 that runs big models on modest GPUs."],
+  ["SwarmUI","Multi-backend generator UI","both","local","free","Friendly front-end that can drive ComfyUI backends for image and video generation."],
+  ["Draw Things","On-device AI for Apple","both","local","free","Runs Stable Diffusion, FLUX and video models natively on iPhone, iPad and Mac."],
+  ["DiffusionBee","One-click Stable Diffusion","image","local","free","The easiest way to run Stable Diffusion locally on a Mac — no terminal needed."],
+  ["Easy Diffusion","Beginner local generator","image","local","free","Installs in a few clicks on Windows, Mac or Linux and just works out of the box."],
+  ["Krita AI Diffusion","AI inside Krita","image","local","free","Generate, inpaint and upscale directly inside the free Krita painting app."],
+  ["FLUX.1 Schnell","Open image model","image","local","free","Black Forest Labs' fast open model — near top-tier quality in just a few steps."],
+  ["Stable Diffusion XL","Open image model","image","local","free","The workhorse open model with thousands of fine-tunes and LoRAs to choose from."],
+  ["Stable Diffusion 3.5","Open image model","image","local","tier","Stability AI's newer model with much better prompt following and readable text."],
+  ["PixArt-Σ","Open image model","image","local","free","A lightweight diffusion transformer that punches well above its size."],
+  ["Hunyuan-DiT","Open image model","image","local","free","Tencent's bilingual text-to-image model, strong on detailed scenes."],
+  ["Kolors","Open image model","image","local","free","Kuaishou's photorealistic open model with excellent people and portraits."],
+  ["Sana","Open image model","image","local","free","NVIDIA's efficient model that generates high-resolution images very quickly."],
+  ["AuraFlow","Open image model","image","local","free","A fully open model trained in the open, great for experimentation."],
+  ["Lumina Image 2.0","Open image model","image","local","free","Unified image generation model with strong aesthetics and text rendering."],
+  ["Qwen-Image","Open image model","image","local","free","Alibaba's open model, especially good at posters and text inside images."],
+  ["Janus-Pro","Open multimodal model","image","local","free","DeepSeek's model that both understands images and generates them."],
+  ["Stable Cascade","Open image model","image","local","free","A three-stage pipeline that is fast and light on VRAM."],
+  ["Microsoft Image Creator","Web image generator","image","web","free","Free DALL·E-powered image generation from Microsoft, right in the browser."],
+  ["Ideogram","Web image generator","image","web","tier","Best-in-class at readable text in images — logos, posters and typography."],
+  ["Leonardo AI","Web image studio","both","web","tier","Polished web studio for images, with motion tools to animate your generations."],
+  ["Adobe Firefly","Web image & video","both","web","tier","Adobe's commercially-safe generator for images and short video clips."],
+  ["Canva Magic Media","Web image & video","both","web","tier","Generate images and clips inside Canva designs, free account included."],
+  ["Craiyon","Web image generator","image","web","free","The original free AI image site — unlimited generations, ad-supported."],
+  ["Tensor.Art","Web model hub","image","web","tier","Run thousands of community Stable Diffusion and FLUX models in the browser."],
+  ["SeaArt AI","Web image & video","both","web","tier","Huge library of community models for images and short videos."],
+  ["NightCafe","Web image generator","image","web","tier","Create and share AI art with daily free credits and community challenges."],
+  ["Mage.space","Web image generator","image","web","tier","Fast, minimal web generator with many open models to pick from."],
+  ["Pollinations","Free generation API","both","web","free","Free open API for image and text generation — no key needed to start."],
+  ["Hugging Face Spaces","Web model demos","both","web","free","Thousands of free live demos of the newest open image and video models."],
+  ["Krea AI","Web image & video","both","web","tier","Real-time generation and enhancement tools for images and video."],
+  ["Wan 2.2","Open video model","video","local","free","Alibaba's open video model — currently one of the best you can run at home."],
+  ["LTX-Video","Open video model","video","local","free","Lightricks' fast open model that generates video in near real time."],
+  ["HunyuanVideo","Open video model","video","local","free","Tencent's large open video model with strong motion and consistency."],
+  ["CogVideoX","Open video model","video","local","free","Zhipu's open text-to-video model, with smaller versions for home GPUs."],
+  ["Mochi 1","Open video model","video","local","free","Genmo's open model, known for smooth, realistic motion."],
+  ["Open-Sora","Open video model","video","local","free","A community open recreation of Sora-style text-to-video."],
+  ["FramePack","Open video model","video","local","free","Generate long videos on modest GPUs by packing frames efficiently."],
+  ["AnimateDiff","Animation for SD","video","local","free","Turns Stable Diffusion image models into animation generators."],
+  ["Stable Video Diffusion","Open video model","video","local","free","Stability AI's image-to-video model for short animated clips."],
+  ["Deforum","Animation extension","video","local","free","Create trippy, morphing animations with camera moves inside Stable Diffusion."],
+  ["Kling AI","Web video generator","video","web","tier","Kuaishou's top-tier video generator with daily free credits."],
+  ["Luma Dream Machine","Web video generator","video","web","tier","Fast, cinematic text-to-video and image-to-video from Luma."],
+  ["Runway","Web video studio","video","web","tier","The pro video suite — Gen models, camera control and editing tools."],
+  ["Pika","Web video generator","video","web","tier","Fun effects and solid image-to-video with a generous free start."],
+  ["Hailuo AI","Web video generator","video","web","tier","MiniMax's video model — great physics and character consistency."],
+  ["PixVerse","Web video generator","video","web","tier","Quick clips, templates and effects with free daily generations."],
+  ["Vidu","Web video generator","video","web","tier","Consistent characters across shots, with a free tier to try."],
+  ["Viggle AI","Character animation","video","web","tier","Animate a character photo with motion from a reference video."],
+  ["Upscayl","AI image upscaler","image","local","free","Free desktop upscaler that sharpens and enlarges images offline."],
+  ["Real-ESRGAN","Open upscaler model","both","local","free","The open model behind most upscalers — works on images and video frames."],
+  ["GFPGAN","Face restoration","image","local","free","Restores blurry or damaged faces in old photos and AI generations."],
+  ["Photopea","Web photo editor","image","web","free","A free Photoshop-style editor in the browser for finishing your generations."],
+  ["CapCut","Video editor","both","web","tier","Edit, caption and polish your AI clips with free templates and effects."]
+];
+
+var COLORS = ["#2563eb","#7c3aed","#059669","#db2777","#ea580c","#0891b2","#65a30d","#9333ea"];
+var TYPE_LABEL = {image:"Image", video:"Video", both:"Image + Video"};
+var RUNS_LABEL = {local:"Runs on your PC", web:"Runs on the web"};
+
+function card(t, i){
+  var name=t[0], kind=t[1], type=t[2], runs=t[3], price=t[4], desc=t[5];
+  var el=document.createElement("article"); el.className="tool";
+  el.setAttribute("data-search",(name+" "+kind+" "+desc+" "+TYPE_LABEL[type]+" "+RUNS_LABEL[runs]).toLowerCase());
+  el.setAttribute("data-type",type); el.setAttribute("data-runs",runs); el.setAttribute("data-price",price);
+  el.innerHTML =
+    '<div class="tool-top"><span class="tile" style="background:'+COLORS[i%COLORS.length]+'" aria-hidden="true">'+name.charAt(0)+'</span>'+
+    '<div><h3>'+name+'</h3><div class="kind">'+kind+'</div></div></div>'+
+    '<p>'+desc+'</p>'+
+    '<div class="tags"><span class="tag">'+TYPE_LABEL[type]+'</span>'+
+    '<span class="tag runs">'+RUNS_LABEL[runs]+'</span>'+
+    '<span class="tag '+(price==="free"?"free":"tier")+'">'+(price==="free"?"Fully free":"Free tier")+'</span></div>';
+  return el;
+}
+
+/* stats computed from the real list above */
+(function(){
+  var local=0, video=0, free=0;
+  TOOLS.forEach(function(t){
+    if(t[3]==="local") local++;
+    if(t[2]==="video"||t[2]==="both") video++;
+    if(t[4]==="free") free++;
+  });
+  document.getElementById("stats").innerHTML =
+    '<span class="stat"><b>'+TOOLS.length+'</b>tools</span>'+
+    '<span class="stat"><b>'+local+'</b>run on your own PC</span>'+
+    '<span class="stat"><b>'+video+'</b>make video</span>'+
+    '<span class="stat"><b>'+free+'</b>fully free</span>';
+})();
+
+/* blurred teaser behind the unlock card */
+var preview=document.getElementById("preview");
+TOOLS.slice(0,9).forEach(function(t,i){ preview.appendChild(card(t,i)); });
+
+/* full grid */
+var grid=document.getElementById("grid");
+TOOLS.forEach(function(t,i){ grid.appendChild(card(t,i)); });
+
+/* ---- unlock flow ---- */
+var followed=false, unlocked=false;
+var step1=document.getElementById("step1"), step2=document.getElementById("step2");
+var statusEl=document.getElementById("status"), bar=document.getElementById("progressBar");
+var input=document.getElementById("postLink"), verifyBtn=document.getElementById("verifyBtn");
+
+function setStatus(msg, cls){ statusEl.textContent=msg; statusEl.className="status"+(cls?" "+cls:""); }
+function refreshVerify(){ verifyBtn.disabled = !(followed && input.value.trim().length>0); }
+
+document.querySelectorAll(".follow-link").forEach(function(a){
+  a.addEventListener("click", function(){
+    if(unlocked) return;
+    followed=true;
+    step1.classList.add("done");
+    document.getElementById("num1").textContent="✓";
+    step2.classList.remove("dim");
+    bar.style.width="100%";
+    setStatus("Step 2: paste the link to @savixbt's post to verify.", "");
+    refreshVerify();
+  });
+});
+
+input.addEventListener("input", refreshVerify);
+input.addEventListener("keydown", function(e){ if(e.key==="Enter" && !verifyBtn.disabled) verifyBtn.click(); });
+
+document.getElementById("pasteBtn").addEventListener("click", function(){
+  if(navigator.clipboard && navigator.clipboard.readText){
+    navigator.clipboard.readText().then(function(text){
+      if(text){ input.value=text.trim(); refreshVerify(); input.focus(); }
+      else { input.focus(); setStatus("Clipboard was empty — long-press the box and tap Paste.", "err"); }
+    }).catch(function(){ input.focus(); setStatus("Tap the box and paste the link there.", "err"); });
+  } else {
+    input.focus(); setStatus("Tap the box and paste the link there.", "err");
+  }
+});
+
+verifyBtn.addEventListener("click", function(){
+  var v=input.value.trim();
+  if(!followed){ setStatus("Step 1 first: follow @savixbt, then come back.", "err"); return; }
+  var ok=/^https?:\/\/(www\.)?(x\.com|twitter\.com)\/savixbt\/status\/\d+/i.test(v);
+  if(!ok){
+    setStatus("That doesn't look like a link to @savixbt's post. It should look like https://x.com/savixbt/status/…", "err");
+    input.focus(); return;
+  }
+  unlocked=true;
+  step2.classList.add("done");
+  document.getElementById("num2").textContent="✓";
+  setStatus("Verified ✓ Unlocking all 58 tools…", "ok");
+  verifyBtn.disabled=true; verifyBtn.textContent="Unlocked ✓";
+  setTimeout(function(){
+    document.getElementById("lockedStage").style.display="none";
+    var dir=document.getElementById("directory");
+    dir.classList.add("open");
+    applyFilter();
+    dir.scrollIntoView({block:"start"});
+  }, 650);
+});
+
+/* ---- search + filters ---- */
+var activeFilter="all";
+var searchEl=document.getElementById("search"), countEl=document.getElementById("count"), emptyEl=document.getElementById("empty");
+
+function matches(el){
+  var q=searchEl.value.trim().toLowerCase();
+  if(q && el.getAttribute("data-search").indexOf(q)===-1) return false;
+  var type=el.getAttribute("data-type"), runs=el.getAttribute("data-runs"), price=el.getAttribute("data-price");
+  if(activeFilter==="video") return type==="video"||type==="both";
+  if(activeFilter==="image") return type==="image"||type==="both";
+  if(activeFilter==="local") return runs==="local";
+  if(activeFilter==="web") return runs==="web";
+  if(activeFilter==="free") return price==="free";
+  return true;
+}
+function applyFilter(){
+  var shown=0;
+  grid.querySelectorAll(".tool").forEach(function(el){
+    var m=matches(el); el.style.display=m?"":"none"; if(m) shown++;
+  });
+  countEl.textContent="Showing "+shown+" of "+TOOLS.length+" tools";
+  emptyEl.style.display=shown?"none":"block";
+}
+searchEl.addEventListener("input", applyFilter);
+document.querySelectorAll("#filters .chip").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    activeFilter=chip.getAttribute("data-filter");
+    document.querySelectorAll("#filters .chip").forEach(function(c){
+      c.setAttribute("aria-pressed", c===chip ? "true" : "false");
+    });
+    applyFilter();
+  });
+});
+</script>
+</body>
+</html>
